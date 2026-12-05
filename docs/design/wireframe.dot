@@ -1,0 +1,13 @@
+digraph wireframe {
+  graph [rankdir=TB, bgcolor="white", nodesep=.25, ranksep=.28]
+  node [shape=box, style="rounded,filled", fillcolor="#E9F1F7", fontname="Arial", fontsize=15, margin=".26,.12"]
+  edge [fontname="Arial", fontsize=11, color="#34526B"]
+  input [label="Ввод\nТекст   |   CSV-файл\nПоле ввода / выбор файла\n[ Анализировать ]"]
+  history [label="История\nНедавние запуски\n[ Открыть ]"]
+  result [label="Сводка по классам\nОтрицательные   Нейтральные   Положительные"]
+  table [label="Результаты по строкам\n[ Все классы ]   [ Экспорт CSV ]\nТекст · класс · оценка"]
+  {rank=same; input; history}
+  input -> result [label="Новый запуск"]
+  history -> result [label="Выбранный запуск"]
+  result -> table
+}

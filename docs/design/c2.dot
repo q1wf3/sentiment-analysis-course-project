@@ -1,0 +1,18 @@
+digraph containers {
+  graph [rankdir=LR, bgcolor="white", nodesep=.2]
+  node [shape=box, style="rounded,filled", fillcolor="#E9F1F7", fontname="Arial", fontsize=14, margin=".13,.11"]
+  edge [fontname="Arial", fontsize=9, color="#34526B"]
+  subgraph cluster_system {
+    label="Тональность"; fontname="Arial"; color="#A1B3C5";
+    browser [label="Веб-интерфейс\nHTML · CSS · JS"]
+    api [label="Сервер\nFastAPI"]
+    db [label="История\nSQLite", shape=cylinder]
+    train [label="Эксперимент\nPython · scikit-learn"]
+    model [label="Pipeline\nАртефакт joblib", shape=note]
+    browser -> api [label="HTTP / JSON / CSV"]
+    api -> db [label="SQL"]
+    api -> model [label="загружает"]
+    train -> model [label="записывает"]
+    {rank=same; db; model}
+  }
+}

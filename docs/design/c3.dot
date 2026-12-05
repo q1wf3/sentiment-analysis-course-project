@@ -1,0 +1,15 @@
+digraph components {
+  graph [rankdir=TB, bgcolor="white", nodesep=.24, ranksep=.37]
+  node [shape=component, style=filled, fillcolor="#E9F1F7", fontname="Arial", fontsize=14, margin=".15,.09"]
+  edge [fontname="Arial", fontsize=10, color="#34526B"]
+  api [label="Контроллеры HTTP\napp.main"]
+  csv [label="Формат CSV\napp.files"]
+  schema [label="Входные модели\napp.schemas"]
+  service [label="Классификация\napp.classifier"]
+  repository [label="Репозиторий истории\napp.repository"]
+  api -> csv [label="импорт / экспорт"]
+  api -> schema [label="валидация"]
+  api -> service [label="predict"]
+  api -> repository [label="запись / чтение"]
+  csv -> schema [label="проверка текста"]
+}

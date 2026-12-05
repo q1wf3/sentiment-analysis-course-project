@@ -1,0 +1,8 @@
+digraph data {
+  graph [rankdir=LR, bgcolor="white"]
+  node [shape=record, style=filled, fillcolor="#E9F1F7", fontname="Arial", fontsize=14, margin=".15,.09"]
+  edge [fontname="Arial", fontsize=12, color="#34526B"]
+  run [label="{Запуск (runs)|id [PK]\lcreated_at\lsource\ltotal\lmodel_version\l}"]
+  prediction [label="{Предсказание (predictions)|run_id [PK, FK]\lposition [PK]\ltext\llabel\lnegative, neutral, positive\l}"]
+  run -> prediction [taillabel="1", headlabel="1..*", minlen=2]
+}

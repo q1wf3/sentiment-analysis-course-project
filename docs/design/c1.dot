@@ -1,0 +1,9 @@
+digraph context {
+  graph [rankdir=LR, bgcolor="white", nodesep=.35, ranksep=.55]
+  node [shape=box, style="rounded,filled", fillcolor="#E9F1F7", fontname="Arial", fontsize=15, margin=".18,.12"]
+  edge [fontname="Arial", fontsize=11, color="#34526B"]
+  user [label="Аналитик / модератор\n[Пользователь]"]
+  system [label="Тональность\n[Программная система]", fillcolor="#CCE2F4"]
+  user -> system [label="текст или CSV"]
+  system -> user [label="разметка, история, отчёт"]
+}
