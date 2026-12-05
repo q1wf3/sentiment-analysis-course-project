@@ -9,14 +9,15 @@
   --positive: #176444;
   --negative: #a63e36;
   --neutral: #635512;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: Arial, sans-serif;
+  letter-spacing: normal;
   color: var(--ink);
   background: var(--canvas);
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; min-width: 290px; }
-button, select, textarea, input { font: inherit; }
+button, select, textarea, input, input::file-selector-button { font: inherit; letter-spacing: inherit; }
 a { color: var(--action); text-underline-offset: .22em; }
 button, select, summary { cursor: pointer; }
 :focus-visible { outline: 3px solid #98761d; outline-offset: 3px; }
@@ -25,25 +26,25 @@ button, select, summary { cursor: pointer; }
 .masthead-inner { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .masthead a { color: inherit; }
 .masthead nav a { font-size: .88rem; text-decoration: none; }
-.wordmark { font-weight: 720; font-size: 1.15rem; display: inline-flex; gap: 11px; align-items: center; text-decoration: none; }
+.wordmark { font-weight: 700; font-size: 1.15rem; display: inline-flex; gap: 11px; align-items: center; text-decoration: none; }
 .mark { width: 23px; height: 19px; display: flex; gap: 3px; align-items: end; }
 .mark i { width: 5px; background: #dce790; border-radius: 2px; height: 45%; }
 .mark i:nth-child(2) { height: 73%; }
 .mark i:nth-child(3) { height: 100%; }
 .intro { padding: clamp(32px, 5vw, 65px) 0 34px; }
 h1, h2, h3, p { margin: 0; }
-h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(2.4rem, 5.7vw, 4.65rem); line-height: .99; letter-spacing: -.055em; }
+h1 { font-size: clamp(2.4rem, 5.7vw, 4.65rem); line-height: 1.1; }
 .intro p { margin-top: 16px; max-width: 44ch; color: var(--muted); line-height: 1.55; }
 .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, .39fr); gap: 18px; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 15px; }
 .input-panel, .history-panel { padding: clamp(17px, 3vw, 29px); }
-h2 { font-size: 1.42rem; letter-spacing: -.035em; }
+h2 { font-size: 1.42rem; }
 .switcher { display: flex; gap: 3px; padding: 3px; margin: 17px 0; width: max-content; border: 1px solid var(--line); border-radius: 8px; background: #f2f2eb; }
 .switcher input, .sr-only { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
-.switcher span { cursor: pointer; display: block; padding: 7px 17px; border-radius: 5px; font-size: .88rem; font-weight: 600; }
+.switcher span { cursor: pointer; display: block; padding: 7px 17px; border-radius: 5px; font-size: .88rem; font-weight: 700; }
 .switcher input:checked + span { background: var(--panel); box-shadow: 0 1px 3px #122e231c; }
 .switcher input:focus-visible + span { outline: 2px solid #98761d; }
-#text-input > label, #csv-input > label { display: block; font-size: .87rem; font-weight: 650; margin-bottom: 7px; }
+#text-input > label, #csv-input > label { display: block; font-size: .87rem; font-weight: 700; margin-bottom: 7px; }
 textarea, #csv-file { width: 100%; color: var(--ink); border: 1px solid #c9cec1; border-radius: 8px; padding: 12px; background: #fbfcf8; }
 textarea { min-height: 100px; resize: vertical; }
 textarea::placeholder { color: #647069; }
@@ -51,7 +52,7 @@ textarea::placeholder { color: #647069; }
 .field-footer { margin-top: 6px; color: var(--muted); font-size: .80rem; }
 .form-actions { margin-top: 18px; justify-content: start; gap: 13px; }
 .link-button { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .22em; color: var(--action); }
-.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: 11px; padding: 10px 14px; min-height: 43px; border-radius: 8px; font-weight: 650; font-size: .87rem; text-decoration: none; }
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; gap: 11px; padding: 10px 14px; min-height: 43px; border-radius: 8px; font-weight: 700; font-size: .87rem; text-decoration: none; }
 .primary { color: white; background: var(--action); border: 1px solid var(--action); }
 .primary:hover { background: #1b4e3e; }
 .secondary { background: var(--panel); border: 1px solid #c9cec1; color: var(--ink); }
