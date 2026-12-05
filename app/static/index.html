@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172720">
+  <title>Тональность — анализ отзывов и комментариев</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="/" aria-label="Тональность, главная"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Тональность</a>
+      <nav aria-label="Справка"><a href="/docs">Документация API <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <h1>Анализ отзывов<br>и комментариев</h1>
+      <p>Оцените тональность отдельного сообщения или разберите сразу весь список.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <h2 id="input-title">Новый анализ</h2>
+        <form id="analysis-form">
+          <fieldset class="switcher">
+            <legend class="sr-only">Способ ввода</legend>
+            <label><input type="radio" name="mode" value="text" checked><span>Текст</span></label>
+            <label><input type="radio" name="mode" value="csv"><span>CSV-файл</span></label>
+          </fieldset>
+          <div id="text-input">
+            <label for="message">Текст отзыва или комментария</label>
+            <textarea id="message" rows="4" maxlength="3000" placeholder="Например, «Доставили вовремя, спасибо за помощь!»" aria-describedby="text-count"></textarea>
+            <div class="field-footer"><button id="sample-text" type="button" class="link-button">Подставить пример</button><span id="text-count">0 / 3000</span></div>
+          </div>
+          <div id="csv-input" hidden>
+            <label for="csv-file">Файл с текстами</label>
+            <input id="csv-file" type="file" accept=".csv,text/csv" aria-describedby="csv-hint">
+            <div class="field-footer"><span id="csv-hint">UTF-8 · колонка text · до 500 строк</span><a href="/static/demo.csv" download>Скачать пример</a></div>
+          </div>
+          <div class="form-actions"><button class="primary" id="submit" type="submit">Анализировать <span aria-hidden="true">→</span></button><span class="status" id="status" role="status"></span></div>
+        </form>
+      </section>
+      <aside class="panel history-panel" aria-labelledby="history-title">
+        <h2 id="history-title">История</h2>
+        <p class="history-note">Результаты сохраняются на этом устройстве.</p>
+        <p id="history-empty">Запусков пока нет.</p>
+        <ul class="history-list" id="history-list"></ul>
+        <button id="history-more" class="link-button" type="button" hidden>Показать ещё</button>
+      </aside>
+    </div>
+    <section class="results" id="results" aria-labelledby="results-title" hidden>
+      <div class="results-heading">
+        <div><h2 id="results-title">Результаты анализа</h2><p id="run-meta"></p></div>
+        <div class="result-actions"><button id="delete-run" class="secondary" type="button">Удалить запуск</button><a id="download" class="primary" download>Экспорт CSV <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <div id="totals" class="totals"></div>
+      <div class="panel table-panel">
+        <div class="table-toolbar">
+          <h3>Тексты и оценки</h3>
+          <div class="filter-select"><label for="filter">Тональность</label>
+            <select id="filter">
+              <option value="all">Все классы</option>
+              <option value="positive">Положительная</option>
+              <option value="neutral">Нейтральная</option>
+              <option value="negative">Отрицательная</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">№</th><th scope="col">Текст</th><th scope="col">Класс</th><th scope="col">Оценки модели</th></tr></thead>
+            <tbody id="predictions"></tbody>
+          </table>
+          <p id="filter-empty" hidden>В этом запуске нет текстов с выбранной тональностью.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+[
+  {
+    "text": "Спасибо! Вопрос решили за пять минут.",
+    "expected": "positive",
+    "phenomenon": "благодарность",
+    "predicted": "positive",
+    "score": 0.838
+  },
+  {
+    "text": "Курьер приехал к шести, заказ передан получателю.",
+    "expected": "neutral",
+    "phenomenon": "констатация",
+    "predicted": "neutral",
+    "score": 0.5732
+  },
+  {
+    "text": "Сервис ужасный, дважды списали деньги.",
+    "expected": "negative",
+    "phenomenon": "явное недовольство",
+    "predicted": "negative",
+    "score": 0.7231
+  },
+  {
+    "text": "Ну просто прекрасно, опять приложение упало.",
+    "expected": "negative",
+    "phenomenon": "ирония",
+    "predicted": "positive",
+    "score": 0.6732
+  },
+  {
+    "text": "Не могу сказать ничего плохого.",
+    "expected": "positive",
+    "phenomenon": "отрицание",
+    "predicted": "negative",
+    "score": 0.6492
+  },
+  {
+    "text": "Ждала ответа три дня, но в итоге проблему решили.",
+    "expected": "neutral",
+    "phenomenon": "смешанная оценка",
+    "predicted": "negative",
+    "score": 0.5441
+  },
+  {
+    "text": "Топчик 🔥",
+    "expected": "positive",
+    "phenomenon": "сленг и эмодзи",
+    "predicted": "positive",
+    "score": 0.5228
+  },
+  {
+    "text": "Следующий стрим назначен на пятницу.",
+    "expected": "neutral",
+    "phenomenon": "анонс",
+    "predicted": "neutral",
+    "score": 0.7998
+  },
+  {
+    "text": "Ничего не работает после обновления.",
+    "expected": "negative",
+    "phenomenon": "отрицание",
+    "predicted": "negative",
+    "score": 0.7356
+  },
+  {
+    "text": "Подскажите, когда начинается регистрация?",
+    "expected": "neutral",
+    "phenomenon": "вопрос",
+    "predicted": "neutral",
+    "score": 0.6636
+  },
+  {
+    "text": "Вышло лучше чем я ожидала.",
+    "expected": "positive",
+    "phenomenon": "неявная оценка",
+    "predicted": "neutral",
+    "score": 0.5566
+  },
+  {
+    "text": "Кажется зря потратил вечер.",
+    "expected": "negative",
+    "phenomenon": "неявная оценка",
+    "predicted": "neutral",
+    "score": 0.7435
+  }
+]
