@@ -53,10 +53,13 @@ try {
   await page.screenshot({ path: join(evidence, "batch.png"), fullPage: true });
   steps.push("Скачивание примера, пакет, фильтр и полный экспорт");
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
-  await page.screenshot({ path: join(evidence, "mobile.png"), fullPage: true });
-  await page.locator("#message").evaluate((node) => node.blur());
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await mobile.goto(origin);
+  await mobile.getByRole("button", { name: new RegExp(`CSV №${batchId}`) }).click();
+  await mobile.getByText("Запуск открыт.").waitFor();
+  assert(await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await mobile.screenshot({ path: join(evidence, "mobile.png") });
+  await mobile.close();
   await page.reload();
   await page.keyboard.press("Tab");
   assert.equal(await page.locator(":focus").getAttribute("class"), "wordmark");

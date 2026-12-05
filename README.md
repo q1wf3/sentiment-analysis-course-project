@@ -63,4 +63,4 @@ python -m tests.benchmark --url http://127.0.0.1:8000
 - [Техническое задание](docs/requirements.md) и [обзор аналогов](docs/sources.md).
 - [Архитектура, диаграммы и прототип](docs/design/architecture.md).
 - [Метрики эксперимента](models/metrics.json), [тест-план](docs/test-plan.md) и [материалы испытаний](evidence/).
-- Пояснительная записка, презентация и доклад для защиты находятся в каталоге [docs](docs/).
+- [Пояснительная записка](docs/Coursework.docx), [презентация](docs/Defense.pptx) и [доклад с демонстрацией](docs/defense-script.md).
