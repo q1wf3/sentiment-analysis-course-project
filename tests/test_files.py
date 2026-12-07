@@ -13,6 +13,11 @@ def test_utf8_bom_and_multiline_csv():
     assert read_csv(payload.encode()) == ["Хорошо;\nочень", 'Мне "нравится"']
 
 
+def test_skips_blank_rows_before_header():
+    payload = "\ufeff\r\n  \r\n;\r\nid;text\r\n1;Всё хорошо\r\n"
+    assert read_csv(payload.encode()) == ["Всё хорошо"]
+
+
 def test_single_column():
     assert read_csv('text\n"Отлично, спасибо"\n'.encode()) == ["Отлично, спасибо"]
 

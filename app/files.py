@@ -20,7 +20,8 @@ def read_csv(payload: bytes) -> list[str]:
     for delimiter in (",", ";"):
         records = csv.reader(io.StringIO(text, newline=""), delimiter=delimiter, strict=True)
         try:
-            headers = [header.strip().casefold() for header in next(records, [])]
+            first_row = next((row for row in records if any(cell.strip() for cell in row)), [])
+            headers = [cell.strip().casefold() for cell in first_row]
         except csv.Error:
             continue
         if headers.count("text") == 1:
