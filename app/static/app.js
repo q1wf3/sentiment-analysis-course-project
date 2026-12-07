@@ -10,6 +10,7 @@ const labelNames = {
 const dateFormat = new Intl.DateTimeFormat("ru", { dateStyle: "short", timeStyle: "short" });
 const percentFormat = new Intl.NumberFormat("ru", { style: "percent", maximumFractionDigits: 1 });
 const maxBytes = 2 * 1024 * 1024;
+const maxTextLength = 3000;
 const pageSize = 20;
 let currentRun = null;
 let historyOffset = 0;
@@ -124,7 +125,13 @@ async function runAction(action, pending) {
 }
 
 const selectedMode = () => new FormData(form).get("mode");
-const countChars = () => { byId("text-count").textContent = `${Array.from(message.value).length} / 3000`; };
+const textLength = (text) => Array.from(text).length;
+
+function countChars() {
+  const length = textLength(message.value.trim());
+  byId("text-count").textContent = `${length} / ${maxTextLength}`;
+  message.setAttribute("aria-invalid", String(length > maxTextLength));
+}
 
 form.addEventListener("change", (event) => {
   if (event.target.name !== "mode") return;
@@ -149,6 +156,9 @@ form.addEventListener("submit", (event) => {
   if (isCsv && !file) return setStatus("Выберите CSV-файл.", true);
   if (isCsv && file.size > maxBytes) return setStatus("CSV-файл превышает 2 МиБ.", true);
   if (!isCsv && !text) return setStatus("Введите текст для анализа.", true);
+  if (!isCsv && textLength(text) > maxTextLength) {
+    return setStatus(`Текст должен содержать не более ${maxTextLength} символов.`, true);
+  }
   return runAction(async () => {
     const endpoint = isCsv ? "/api/analyze/csv" : "/api/analyze";
     const run = await api(endpoint, {
@@ -186,4 +196,5 @@ byId("delete-run").addEventListener("click", () => {
   }, "Удаляем запуск…");
 });
 
+countChars();
 loadHistory().catch((error) => setStatus(error.message, true));
