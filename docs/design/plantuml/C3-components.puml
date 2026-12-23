@@ -1,11 +1,14 @@
 @startuml
 title C3 - Компоненты сервера приложения
 left to right direction
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontColor black
 skinparam defaultFontName Arial
 skinparam shadowing false
 skinparam component {
-  BackgroundColor #E8F1FA
-  BorderColor #34526B
+  BackgroundColor white
+  BorderColor black
 }
 
 rectangle "Веб-интерфейс\n[HTML, CSS, JavaScript]" as web
