@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+title C3 — Компоненты сервера приложения
+LAYOUT_LEFT_RIGHT()
+
+Container(web, "Веб-интерфейс", "HTML, CSS, JavaScript", "Клиент приложения")
+ContainerDb(db, "История", "SQLite", "Запуски и предсказания")
+ContainerDb(model, "Файл модели", "joblib", "Обученный pipeline")
+Container_Boundary(api, "Сервер приложения — FastAPI") {
+  Component(routes, "HTTP-маршруты", "app.main", "Координируют обработку запросов")
+  Component(schemas, "Схемы данных", "app.schemas / Pydantic", "Описывают вход и результат")
+  Component(files, "Обработка CSV", "app.files", "Читает входной файл и формирует отчёт")
+  Component(classifier, "Классификатор", "app.classifier / scikit-learn", "Нормализует текст и получает прогноз")
+  Component(repository, "Репозиторий истории", "app.repository", "Читает и сохраняет запуски")
+}
+Rel(web, routes, "Вызывает API", "HTTP")
+Rel(routes, schemas, "Проверяет вход и формирует ответ")
+Rel(routes, files, "Импортирует и экспортирует CSV")
+Rel(files, schemas, "Проверяет строки")
+Rel(routes, classifier, "Запрашивает прогнозы")
+Rel(routes, repository, "Сохраняет, читает и удаляет результаты")
+Rel(classifier, model, "Загружает модель", "Локальный файл")
+Rel(repository, db, "Читает и записывает", "SQL")
+@enduml

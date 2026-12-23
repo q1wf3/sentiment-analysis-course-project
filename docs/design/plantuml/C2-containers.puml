@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+title C2 — Контейнеры приложения «Тональность»
+LAYOUT_LEFT_RIGHT()
+
+Person(user, "Пользователь", "Аналитик, модератор или сотрудник поддержки")
+System_Boundary(system, "Тональность") {
+  Container(web, "Веб-интерфейс", "HTML, CSS, JavaScript", "Ввод, просмотр, фильтр и экспорт")
+  Container(api, "Сервер приложения", "Python, FastAPI", "Обрабатывает запросы и вызывает классификатор")
+  ContainerDb(db, "История", "SQLite", "Запуски и результаты классификации")
+  ContainerDb(model, "Файл модели", "joblib", "Обученный pipeline TF-IDF и классификатор")
+}
+Rel(user, web, "Использует")
+Rel(web, api, "Передаёт текст и CSV, получает результаты", "HTTP / JSON / CSV")
+Rel(api, db, "Читает и записывает историю", "SQL")
+Rel(api, model, "Загружает при запуске", "Локальный файл")
+@enduml
