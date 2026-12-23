@@ -91,6 +91,7 @@ th { color: var(--muted); background: #f3f5f8; font-size: 12px; }
 td:nth-child(2) { width: 60%; overflow-wrap: anywhere; white-space: pre-wrap; }
 .badge { display: inline-block; font-size: 13px; }
 .score-list { margin: 6px 0 0; padding-left: 15px; }
+.score-list li::marker { font-size: .65em; font-weight: 400; }
 details > summary {
   display: inline-flex;
   align-items: center;

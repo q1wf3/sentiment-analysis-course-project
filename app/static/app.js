@@ -48,7 +48,7 @@ function showRows() {
     const details = element("details");
     const list = element("ul", "", "score-list");
     for (const [name, title] of Object.entries(labelNames)) {
-      list.append(element("li", `${title} — ${percentFormat.format(item.scores[name])}`));
+      list.append(element("li", `${title} - ${percentFormat.format(item.scores[name])}`));
     }
     details.append(element("summary", percentFormat.format(item.scores[item.label])), list);
     const scores = element("td");
