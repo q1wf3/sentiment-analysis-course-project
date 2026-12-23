@@ -1,17 +1,22 @@
 @startuml
-!include <C4/C4_Container>
-title C2 — Контейнеры приложения «Тональность»
-LAYOUT_LEFT_RIGHT()
-
-Person(user, "Пользователь", "Аналитик, модератор или сотрудник поддержки")
-System_Boundary(system, "Тональность") {
-  Container(web, "Веб-интерфейс", "HTML, CSS, JavaScript", "Ввод, просмотр, фильтр и экспорт")
-  Container(api, "Сервер приложения", "Python, FastAPI", "Обрабатывает запросы и вызывает классификатор")
-  ContainerDb(db, "История", "SQLite", "Запуски и результаты классификации")
-  ContainerDb(model, "Файл модели", "joblib", "Обученный pipeline TF-IDF и классификатор")
+title C2 - Контейнеры приложения «Тональность»
+left to right direction
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam rectangle {
+  BackgroundColor #E8F1FA
+  BorderColor #34526B
 }
-Rel(user, web, "Использует")
-Rel(web, api, "Передаёт текст и CSV, получает результаты", "HTTP / JSON / CSV")
-Rel(api, db, "Читает и записывает историю", "SQL")
-Rel(api, model, "Загружает при запуске", "Локальный файл")
+
+actor "Пользователь" as user
+rectangle "Тональность" {
+  rectangle "Веб-интерфейс\n[HTML, CSS, JavaScript]\nВвод и просмотр результатов" as web
+  rectangle "Сервер\n[Python, FastAPI]\nОбработка запросов" as api
+  database "История\n[SQLite]" as db
+  rectangle "Файл модели\n[joblib]\nОбученный pipeline" as model
+}
+user --> web : Использует
+web --> api : HTTP / JSON / CSV
+api --> db : SQL
+api --> model : Загружает при запуске
 @enduml

@@ -1,10 +1,14 @@
 @startuml
-!include <C4/C4_Context>
-title C1 — Контекст приложения «Тональность»
-LAYOUT_LEFT_RIGHT()
+title C1 - Контекст приложения «Тональность»
+left to right direction
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam rectangle {
+  BackgroundColor #E8F1FA
+  BorderColor #34526B
+}
 
-Person(user, "Пользователь", "Аналитик, модератор или сотрудник поддержки")
-System(sentiment, "Тональность", "Анализирует русскоязычные отзывы и комментарии")
-
-Rel(user, sentiment, "Передаёт текст или CSV, просматривает историю и экспортирует результат")
+actor "Пользователь\nАналитик или модератор" as user
+rectangle "Тональность\n[Программная система]\nАнализ отзывов и комментариев" as app
+user --> app : Передаёт текст или CSV\nПолучает результаты
 @enduml
