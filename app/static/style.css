@@ -91,6 +91,22 @@ th { color: var(--muted); background: #f3f5f8; font-size: 12px; }
 td:nth-child(2) { width: 60%; overflow-wrap: anywhere; white-space: pre-wrap; }
 .badge { display: inline-block; font-size: 13px; }
 .score-list { margin: 6px 0 0; padding-left: 15px; }
+details > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(-45deg);
+}
+details[open] > summary::before { transform: rotate(45deg); }
 #filter-empty { color: var(--muted); padding: 12px 0; font-size: 14px; }
 @media (max-width: 740px) {
   .shell { width: calc(100% - 28px); }
