@@ -42,10 +42,10 @@ h1 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; }
 .input-panel, .history-panel { padding: 18px; }
 h2 { font-size: 21px; line-height: 1.25; }
 h3 { font-size: 17px; }
-.switcher { display: inline-flex; gap: 2px; padding: 2px; margin: 13px 0 12px; border: 1px solid var(--line); border-radius: 6px; background: #edf1f5; }
+.switcher { display: flex; width: fit-content; gap: 8px; padding: 0; margin: 13px 0 12px; border: 0; }
 .switcher input, .sr-only { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
-.switcher span { cursor: pointer; display: block; padding: 6px 13px; border-radius: 4px; font-size: 13px; color: var(--muted); font-weight: 700; }
-.switcher input:checked + span { background: white; color: var(--blue-dark); box-shadow: 0 1px 2px #202d3d24; }
+.switcher span { cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 36px; padding: 8px 13px; border: 1px solid #c5d0dc; border-radius: 6px; background: white; color: var(--ink); font-size: 14px; font-weight: 700; }
+.switcher input:checked + span { background: var(--blue); border-color: var(--blue); color: white; }
 .switcher input:focus-visible + span { outline: 2px solid var(--blue); }
 #text-input > label, #csv-input > label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
 textarea, #csv-file, select { color: var(--ink); background: white; border: 1px solid #c5d0dc; border-radius: 6px; }
